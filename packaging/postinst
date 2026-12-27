@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+state=/var/mobile/Library/LegacyQS
+previous=/var/mobile/Library/LegacyShade
+mkdir -p "$state"
+# Preserve the previous package's settings and enabled/disabled state on migration.
+if [ -d "$previous" ] && [ ! -f "$state/OPTIONS.plist" ] && [ ! -f "$state/ENABLE" ] && [ ! -f "$state/DISABLE" ]; then
+  for name in OPTIONS.plist ENABLE DISABLE; do
+    if [ -f "$previous/$name" ]; then cp "$previous/$name" "$state/$name"; fi
+  done
+fi
+chown mobile:mobile "$state"
+for name in OPTIONS.plist ENABLE DISABLE STARTING STATUS; do
+  if [ -f "$state/$name" ]; then chown mobile:mobile "$state/$name"; fi
+done
+exit 0

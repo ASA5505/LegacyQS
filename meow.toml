@@ -1,0 +1,57 @@
+[project]
+name = "LegacyQS"
+archs = ["armv7", "arm64"]
+min_ios = "8.0"
+sdk = "8.1"
+scheme = "rootful"
+arc = true
+cflags = ["-I${MEOW_HEADERS}", "-F${MEOW_VENDOR_LIB}"]
+ldflags = ["-F${MEOW_VENDOR_LIB}"]
+
+[[project.file]]
+from = "LICENSE"
+to = "Library/Application Support/LegacyQS/LICENSE"
+
+[[project.file]]
+from = "NOTICE"
+to = "Library/Application Support/LegacyQS/NOTICE"
+
+[[project.tree]]
+from = "resources"
+to = "Library/Application Support/LegacyQS"
+
+[[project.file]]
+from = "packaging/legacyqsctl"
+to = "usr/bin/legacyqsctl"
+mode = "755"
+
+[[project.file]]
+from = "prefs/entry.plist"
+to = "Library/PreferenceLoader/Preferences/LegacyQS.plist"
+
+[product.LegacyQS]
+kind = "tweak"
+src = ["src/*.m", "src/*.x", "shared/*.m"]
+filter_bundles = ["com.apple.springboard"]
+frameworks = ["Foundation", "UIKit", "QuartzCore", "CoreGraphics", "CoreText"]
+
+[product.LegacyQSPrefs]
+kind = "bundle"
+src = ["prefs/*.m", "shared/*.m"]
+install = "Library/PreferenceBundles"
+info_plist = "prefs/Info.plist"
+resources = "prefs/Resources"
+frameworks = ["Foundation", "UIKit", "QuartzCore", "CoreGraphics", "Preferences"]
+ldflags = ["-F${SDK}/System/Library/PrivateFrameworks"]
+
+[package]
+id = "org.sasa.legacyqs"
+name = "LegacyQS"
+version = "1.0"
+description = "Material You quick settings and notifications for iOS 8.4.1"
+maintainer = "sasa"
+author = "sasa"
+section = "Tweaks"
+depends = "firmware (= 8.4.1), mobilesubstrate, preferenceloader"
+fields = { Conflicts = "org.legacyshade.tweak, org.legacyqs.tweak", Replaces = "org.legacyshade.tweak, org.legacyqs.tweak" }
+scripts = { postinst = "packaging/postinst" }

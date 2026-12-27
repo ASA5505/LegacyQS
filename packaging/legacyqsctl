@@ -1,0 +1,37 @@
+#!/bin/sh
+set -eu
+state=/var/mobile/Library/LegacyQS
+case "${1:-status}" in
+  status)
+    if [ -f "$state/DISABLE" ]; then
+      echo 'LegacyQS disabled (kill switch)'
+    elif [ -f "$state/ENABLE" ]; then
+      echo 'LegacyQS enabled'
+    else
+      echo 'LegacyQS disabled'
+    fi
+    ;;
+  enable|disable)
+    if [ "${EUID:-${UID:-0}}" != 0 ]; then
+      echo 'Run as root.' >&2
+      exit 1
+    fi
+    mkdir -p "$state"
+    chown mobile:mobile "$state"
+    if [ "$1" = enable ]; then
+      rm -f "$state/DISABLE" "$state/STARTING"
+      touch "$state/ENABLE"
+      chown mobile:mobile "$state/ENABLE"
+    else
+      touch "$state/DISABLE"
+      chown mobile:mobile "$state/DISABLE"
+      rm -f "$state/ENABLE" "$state/STARTING"
+    fi
+    echo 'Restarting SpringBoard…'
+    killall SpringBoard
+    ;;
+  *)
+    echo 'Usage: legacyqsctl [status|enable|disable]' >&2
+    exit 2
+    ;;
+esac

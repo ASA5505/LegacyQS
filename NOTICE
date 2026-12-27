@@ -1,0 +1,25 @@
+LegacyQS
+Copyright (C) 2026 LegacyQS contributors
+
+LegacyQS is distributed under the GNU General Public License, version 3
+only. See LICENSE. Third-party material retains its original notices and
+licenses. The following files are included in both the project and the Debian
+package (under /Library/Application Support/LegacyQS on the device).
+
+LineageQS by makr
+https://github.com/MakrSas/LineageQS/tree/4c1c428634a06cb71343b4d9f73ef3c75904548a
+Apache License 2.0. See resources/LICENSE-LineageQS and resources/NOTICE-LineageQS.
+The LQS* components and MobileWiFi adapter have been adapted for iOS 8,
+armv7, LegacyQS's tile catalog, layout, rendering and system interfaces.
+The project includes SystemUI vector assets and battery glyphs from LineageQS.
+
+Material You for iOS by makr
+https://github.com/MakrSas/MaterialYou/tree/5dd519c1d258abd1ce831fd4c0d6827404bda063
+Apache License 2.0. See resources/LICENSE-MaterialYou and resources/NOTICE-MaterialYou.
+Includes monet_table.bin and monet_tokens.txt. The palette reader was
+adapted to accept a hue directly and share roles with the preferences UI.
+
+LegacyQS Sans is a renamed static adaptation of Roboto Flex.
+See resources/fonts/RobotoFlex-OFL.txt for the copyright and SIL OFL 1.1.
+
+This independent project is not affiliated with Apple, Google or LineageOS.
